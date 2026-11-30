@@ -25,8 +25,8 @@ function getYouTubeThumb(url) {
 export default function App() {
   const { photos, albums, projects, loading, error } = useManagedPhotos();
 
-  // Controla a exibição da carta de introdução ao abrir o site
-  const [introOpen, setIntroOpen] = useState(true);
+  // Inicia fechado; abre somente ao clicar em ENTRELINHAS
+  const [introOpen, setIntroOpen] = useState(false);
 
   const [category, setCategory] = useState('All');
   const [view, setView] = useState('work');
@@ -163,6 +163,13 @@ export default function App() {
     setActivePhoto(null);
     setMenuOpen(false);
 
+    // Abre a carta somente quando clicar em ENTRELINHAS
+    if (normalizeCategory(value) === 'ENTRELINHAS') {
+      setIntroOpen(true);
+    } else {
+      setIntroOpen(false);
+    }
+
     requestAnimationFrame(() => {
       railRef.current?.scrollTo({
         left: 0,
@@ -173,6 +180,7 @@ export default function App() {
 
   const chooseView = (value) => {
     setView(value);
+    setIntroOpen(false);
     setActiveAlbum(null);
     setActivePhoto(null);
     setMenuOpen(false);
@@ -206,24 +214,26 @@ export default function App() {
 
   return (
     <main>
-      {/* CARTA DE INTRODUÇÃO AO ENTRAR NO SITE */}
+      {/* CARTA DE INTRODUÇÃO (ABRE AO CLICAR EM ENTRELINHAS) */}
       <AnimatePresence>
         {introOpen && (
           <motion.div
             key="intro-letter"
-            initial={{ opacity: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -24, filter: 'blur(6px)' }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="intro-letter-overlay"
             onClick={() => setIntroOpen(false)}
             role="dialog"
             aria-modal="true"
-            aria-label="Carta de apresentação"
+            aria-label="Carta de apresentação Entrelinhas"
           >
             <motion.article
               initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="intro-letter-card"
               onClick={(e) => {
                 e.stopPropagation();
@@ -241,7 +251,7 @@ export default function App() {
                 </span>
               </div>
 
-              <span className="intro-letter-tag">CARTA ABERTA · ACERVO</span>
+              <span className="intro-letter-tag">ENTRELINHAS · CARTA ABERTA</span>
 
               <h1 className="intro-letter-title">
                 Imagem, música e presença cultural.
@@ -271,7 +281,7 @@ export default function App() {
                   className="intro-letter-enter"
                   onClick={() => setIntroOpen(false)}
                 >
-                  Abrir portfólio <ArrowUpRight size={14} />
+                  Ver Entrelinhas <ArrowUpRight size={14} />
                 </button>
               </div>
             </motion.article>
