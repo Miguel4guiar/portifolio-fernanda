@@ -7,7 +7,7 @@ import Lightbox from './components/ui/Lightbox.jsx';
 import logoFeshoots from '../src/data/logo-feshoots.png';
 
 const CATEGORIES = [
-  { value: 'All', label: 'TODOS' },
+  { value: 'All', label: 'COLEÇÃO' },
   { value: 'EDITORIAL', label: 'EDITORIAL' },
   { value: 'COMERCIAL', label: 'COMERCIAL' },
   { value: 'ENTRELINHAS', label: 'ENTRELINHAS' },
