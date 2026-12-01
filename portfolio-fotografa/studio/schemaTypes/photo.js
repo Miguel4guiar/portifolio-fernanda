@@ -39,7 +39,7 @@ export default {
         list: [
           { title: 'Entrelinhas', value: 'ENTRELINHAS' },
           { title: 'Comercial', value: 'COMERCIAL' },
-          { title: 'Editorial', value: 'EDITORIAL' },
+          { title: 'Autoral', value: 'AUTORAL' },
         ],
       },
       validation: (Rule) => Rule.required(),

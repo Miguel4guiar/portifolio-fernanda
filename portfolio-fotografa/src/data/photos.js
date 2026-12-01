@@ -4,7 +4,7 @@
  * Em produção, este arquivo é substituído por um fetch ao CMS
  * (ver src/lib/cms.js para o adapter).
  */
-export const CATEGORIES = ['All', 'Editorial', 'Comercial', 'Entrelinhas'];
+export const CATEGORIES = ['All', 'Autoral', 'Comercial', 'Entrelinhas'];
 
 export const photos = [
   {
@@ -30,10 +30,10 @@ export const photos = [
   {
     id: 'ph-003',
     title: 'Contorno',
-    category: 'Editorial',
+    category: 'Autoral',
     artist: 'Djonga',
     year: 2024,
-    event: 'Editorial Revista Vibe',
+    event: 'Autoral Revista Vibe',
     image: 'https://images.unsplash.com/photo-1571266028243-e4bb35a49b28?q=80&w=1200&auto=format&fit=crop',
     featured: false,
   },
@@ -70,7 +70,7 @@ export const photos = [
   {
     id: 'ph-007',
     title: 'Frame 21A',
-    category: 'Editorial',
+    category: 'Autoral',
     artist: 'Marina Sena',
     year: 2024,
     event: 'Capa — Rolling Stone BR',

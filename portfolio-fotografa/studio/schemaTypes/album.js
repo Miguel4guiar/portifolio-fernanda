@@ -23,7 +23,7 @@ export default {
       group: 'content',
       options: {
         list: [
-          { title: 'Editorial', value: 'EDITORIAL' },
+          { title: 'Autoral', value: 'AUTORAL' },
           { title: 'Comercial', value: 'COMERCIAL' },
           { title: 'Entrelinhas', value: 'ENTRELINHAS' },
         ],

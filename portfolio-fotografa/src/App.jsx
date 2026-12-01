@@ -8,7 +8,7 @@ import logoFeshoots from '../src/data/logo-feshoots.png';
 
 const CATEGORIES = [
   { value: 'All', label: 'COLEÇÃO' },
-  { value: 'EDITORIAL', label: 'EDITORIAL' },
+  { value: 'AUTORAL', label: 'AUTORAL' },
   { value: 'COMERCIAL', label: 'COMERCIAL' },
   { value: 'ENTRELINHAS', label: 'ENTRELINHAS' },
   { value: 'PROJETOS', label: 'PROJETOS' },
@@ -650,7 +650,7 @@ export default function App() {
                 <div className="clients">
                   <span>Áreas de atuação</span>
                   <p>
-                    Shows · Retratos · Editorial
+                    Shows · Retratos · Autoral
                     <br />
                     Campanhas · Backstage · Filmes
                   </p>
