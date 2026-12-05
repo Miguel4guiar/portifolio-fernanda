@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import logoFeshoots from '../../data/logo-feshoots.png';
+import logoSite from '../../data/logo-site.png';
 
 const PARAGRAPHS = [
   'Entre Linhas nasce de uma lembrança de infância e de uma inquietação sobre tudo aquilo que existe por trás das coisas que vemos, vestimos e desejamos.',
@@ -39,7 +40,6 @@ export default function EntrelinhasLetter({ open, onClose }) {
           aria-modal="true"
           aria-label="Entrelinhas — Carta aberta"
         >
-          {/* Botão discreto para fechar no canto superior */}
           <button
             type="button"
             onClick={handleClose}
@@ -51,7 +51,6 @@ export default function EntrelinhasLetter({ open, onClose }) {
 
           <AnimatePresence mode="wait">
             {!unsealed ? (
-              /* ETAPA 1: ENVELOPE FECHADO COM SELO DE CERA */
               <motion.div
                 key="closed-envelope"
                 initial={{ opacity: 0, y: 28, rotate: -3.5, scale: 0.94 }}
@@ -73,24 +72,18 @@ export default function EntrelinhasLetter({ open, onClose }) {
                 }}
               >
                 <div className="envelope-body">
-                  {/* Textura de papel e costura nas bordas */}
                   <div className="envelope-stitch" />
-
-                  {/* Dobras inferiores e laterais do envelope */}
                   <div className="envelope-pocket-left" />
                   <div className="envelope-pocket-right" />
                   <div className="envelope-pocket-bottom" />
-
-                  {/* Aba superior triangular */}
                   <div className="envelope-flap" />
 
-                  {/* Remetente sutil no canto */}
                   <div className="envelope-stamp">
                     <span>SÃO PAULO · BR</span>
                     <strong>ENTRELINHAS</strong>
                   </div>
 
-                  {/* Selo de cera central clicável */}
+                  {/* Selo de cera com a imagem logo-site.png */}
                   <button
                     type="button"
                     className="wax-seal"
@@ -101,7 +94,12 @@ export default function EntrelinhasLetter({ open, onClose }) {
                     aria-label="Abrir carta Entre Linhas"
                   >
                     <span className="wax-seal-ring">
-                      <span className="wax-seal-monogram">EL</span>
+                      <img
+                        src={logoSite}
+                        alt=""
+                        className="wax-seal-logo"
+                        draggable="false"
+                      />
                     </span>
                   </button>
 
@@ -111,7 +109,6 @@ export default function EntrelinhasLetter({ open, onClose }) {
                 </div>
               </motion.div>
             ) : (
-              /* ETAPA 2: FOLHA DA CARTA ABERTA COM O TEXTO COMPLETO */
               <motion.article
                 key="opened-letter"
                 initial={{ opacity: 0, y: 40, scale: 0.96 }}

@@ -227,11 +227,13 @@ main {
   justify-content: center;
 }
 
-.wax-seal-monogram {
-  color: #f4efe5;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+.wax-seal-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: brightness(0) invert(0.95);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .envelope-hint {
@@ -415,6 +417,10 @@ main {
   .letter-sheet-scroll p {
     font-size: 10px;
     line-height: 1.85;
+  }
+  .wax-seal-logo {
+    width: 24px;
+    height: 24px;
   }
 }
 /* SIDEBAR */
