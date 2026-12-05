@@ -45,7 +45,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
                 <Dialog.Close asChild>
                   <button
                     aria-label="Fechar"
-                    className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center text-smoke transition-colors hover:text-acid sm:right-6 sm:top-6"
+                    className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center text-smoke transition-colors hover:text-white sm:right-6 sm:top-6"
                   >
                     <X size={24} className="sm:hidden" />
                     <X size={28} className="hidden sm:block" />
@@ -56,7 +56,7 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
                 <button
                   onClick={onPrev}
                   aria-label="Anterior"
-                  className="absolute left-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-smoke transition-colors hover:text-acid sm:left-3 md:left-8"
+                  className="absolute left-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-smoke transition-colors hover:text-white sm:left-3 md:left-8"
                 >
                   <ChevronLeft size={26} className="sm:hidden" />
                   <ChevronLeft size={34} className="hidden sm:block" />
@@ -66,13 +66,13 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
                 <button
                   onClick={onNext}
                   aria-label="Próximo"
-                  className="absolute right-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-smoke transition-colors hover:text-acid sm:right-3 md:right-8"
+                  className="absolute right-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-smoke transition-colors hover:text-white sm:right-3 md:right-8"
                 >
                   <ChevronRight size={26} className="sm:hidden" />
                   <ChevronRight size={34} className="hidden sm:block" />
                 </button>
 
-                {/* Container da Mídia com altura controlada para nunca invadir o texto */}
+                {/* Container da Mídia */}
                 <div className="flex min-h-0 w-full max-w-4xl flex-1 items-center justify-center overflow-hidden">
                   {youtubeId ? (
                     <div className="aspect-video max-h-full w-full max-w-[min(100%,calc(56svh*16/9))] overflow-hidden bg-black shadow-2xl">
@@ -107,21 +107,21 @@ export default function Lightbox({ photo, onClose, onPrev, onNext }) {
                   )}
                 </div>
 
-                {/* Área da Legenda alinhada com a mesma largura máxima do player */}
+                {/* Área da Legenda */}
                 <div className="w-full max-w-4xl shrink-0 border-t border-smoke/20 pt-3 font-mono text-smoke sm:pt-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[11px] uppercase tracking-wider sm:text-xs">
-                    <span className="font-bold text-bone">
+                    <span className="font-bold text-white">
                       {photo.artist || photo.title}
                     </span>
                     {photo.year && (
-                      <span className="text-acid">{photo.year}</span>
+                      <span className="font-bold text-white">{photo.year}</span>
                     )}
                   </div>
 
                   {(photo.event || photo.description || photo.caption || (photo.artist && photo.title)) && (
                     <div className="lightbox-scroll mt-2 max-h-[22svh] overflow-y-auto pr-3 text-left text-xs leading-relaxed text-smoke/90 sm:max-h-[20svh] sm:text-[13px]">
                       {photo.artist && photo.title && (
-                        <p className="font-bold text-bone/90">{photo.title}</p>
+                        <p className="font-bold text-white">{photo.title}</p>
                       )}
                       {photo.event && <p>{photo.event}</p>}
                       {(photo.description || photo.caption) && (
