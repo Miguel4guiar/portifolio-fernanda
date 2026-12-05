@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 import image from '../src/data/_P3_1145.jpg';
 import { useManagedPhotos } from './lib/useManagedPhotos.js';
 import Lightbox from './components/ui/Lightbox.jsx';
+import EntrelinhasLetter from './components/ui/EntrelinhasLetter.jsx';
 import logoFeshoots from '../src/data/logo-feshoots.png';
 
 const CATEGORIES = [
   { value: 'All', label: 'COLEÇÃO' },
-  { value: 'AUTORAL', label: 'AUTORAL' },
+  { value: 'EDITORIAL', label: 'EDITORIAL' },
   { value: 'COMERCIAL', label: 'COMERCIAL' },
   { value: 'ENTRELINHAS', label: 'ENTRELINHAS' },
   { value: 'PROJETOS', label: 'PROJETOS' },
@@ -25,9 +25,7 @@ function getYouTubeThumb(url) {
 export default function App() {
   const { photos, albums, projects, loading, error } = useManagedPhotos();
 
-  // Inicia fechado; abre somente ao clicar em ENTRELINHAS
   const [introOpen, setIntroOpen] = useState(false);
-
   const [category, setCategory] = useState('All');
   const [view, setView] = useState('work');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -139,10 +137,6 @@ export default function App() {
         setMenuOpen(false);
       }
 
-      if (introOpen && (event.key === 'Enter' || event.key === ' ')) {
-        setIntroOpen(false);
-      }
-
       if (activePhoto && event.key === 'ArrowRight') {
         navigate(1);
       }
@@ -163,7 +157,6 @@ export default function App() {
     setActivePhoto(null);
     setMenuOpen(false);
 
-    // Abre a carta somente quando clicar em ENTRELINHAS
     if (normalizeCategory(value) === 'ENTRELINHAS') {
       setIntroOpen(true);
     } else {
@@ -214,80 +207,11 @@ export default function App() {
 
   return (
     <main>
-      {/* CARTA DE INTRODUÇÃO (ABRE AO CLICAR EM ENTRELINHAS) */}
-      <AnimatePresence>
-        {introOpen && (
-          <motion.div
-            key="intro-letter"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -24, filter: 'blur(6px)' }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="intro-letter-overlay"
-            onClick={() => setIntroOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Carta de apresentação Entrelinhas"
-          >
-            <motion.article
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="intro-letter-card"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIntroOpen(false);
-              }}
-            >
-              <div className="intro-letter-header">
-                <img
-                  src={logoFeshoots}
-                  alt="Feshoots"
-                  className="intro-letter-logo"
-                />
-                <span className="intro-letter-date">
-                  SÃO PAULO · {new Date().getFullYear()}
-                </span>
-              </div>
-
-              <span className="intro-letter-tag">ENTRELINHAS · CARTA ABERTA</span>
-
-              <h1 className="intro-letter-title">
-                Imagem, música e presença cultural.
-              </h1>
-
-              <div className="intro-letter-body">
-                <p>
-                  Este espaço reúne fragmentos de palco, retratos, campanhas e
-                  narrativas visuais construídas entre a música e a cultura
-                  contemporânea.
-                </p>
-                <p>
-                  Cada registro nasce do olhar próximo — da primeira fila, dos
-                  bastidores e das histórias que ganham forma através da direção
-                  criativa e da fotografia.
-                </p>
-              </div>
-
-              <div className="intro-letter-footer">
-                <div className="intro-letter-signature">
-                  <strong>Fernanda Opitacio</strong>
-                  <span>Fotografia &amp; Direção Criativa</span>
-                </div>
-
-                <button
-                  type="button"
-                  className="intro-letter-enter"
-                  onClick={() => setIntroOpen(false)}
-                >
-                  Ver Entrelinhas <ArrowUpRight size={14} />
-                </button>
-              </div>
-            </motion.article>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* ENVELOPE & CARTA DE ENTRELINHAS */}
+      <EntrelinhasLetter
+        open={introOpen}
+        onClose={() => setIntroOpen(false)}
+      />
 
       {/* MENU LATERAL */}
       <header className="sidebar">
@@ -306,7 +230,6 @@ export default function App() {
         </button>
 
         <div className={`sidebar-content ${menuOpen ? 'open' : ''}`}>
-          {/* CATEGORIAS EM CIMA (INCLUINDO PROJETOS) */}
           <nav className="category-nav" aria-label="Categorias da galeria">
             {CATEGORIES.map((item) => (
               <button
@@ -322,7 +245,6 @@ export default function App() {
             ))}
           </nav>
 
-          {/* PÁGINAS INSTITUCIONAIS EMBAIXO */}
           <nav className="page-nav" aria-label="Navegação">
             <button
               type="button"
@@ -353,7 +275,7 @@ export default function App() {
         </div>
       </header>
 
-      {/* TRILHO HORIZONTAL (ÁLBUNS, FOTOS, VÍDEOS E PROJETOS) */}
+      {/* TRILHO HORIZONTAL */}
       {view === 'work' && (
         <div
           ref={railRef}
@@ -545,7 +467,7 @@ export default function App() {
               );
             })}
 
-          {/* SLIDES DE PROJETOS NO MESMO TRILHO HORIZONTAL */}
+          {/* SLIDES DE PROJETOS */}
           {!loading &&
             !error &&
             !activeAlbum &&
@@ -650,7 +572,7 @@ export default function App() {
                 <div className="clients">
                   <span>Áreas de atuação</span>
                   <p>
-                    Shows · Retratos · Autoral
+                    Shows · Retratos · Editorial
                     <br />
                     Campanhas · Backstage · Filmes
                   </p>

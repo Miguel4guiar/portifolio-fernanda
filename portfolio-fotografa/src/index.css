@@ -55,139 +55,367 @@ a {
 main {
   min-height: 100svh;
 }
-/* CARTA DE INTRODUÇÃO AO ENTRAR NO SITE */
+/* ENVELOPE E CARTA ABERTA (ENTRELINHAS) */
 
-.intro-letter-overlay {
+.letter-backdrop {
   position: fixed;
   inset: 0;
   z-index: 120;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background-color: rgba(255, 255, 255, 0.96) !important;
+  padding: 24px 18px;
+  background-color: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: blur(8px);
-  cursor: pointer;
 }
 
-.intro-letter-card {
+.letter-close-top {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  z-index: 130;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  color: #000000;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.letter-close-top:hover {
+  color: var(--wine);
+}
+
+/* ETAPA 1: ENVELOPE ARTESANAL */
+
+.envelope-wrapper {
   width: 100%;
-  max-width: 620px;
-  max-height: 90svh;
-  overflow-y: auto;
-  padding: clamp(28px, 5vw, 56px);
-  background-color: #faf7f2 !important;
-  border: 1px solid rgba(23, 23, 20, 0.16);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  max-width: 490px;
   cursor: pointer;
-  transition: transform 300ms ease, border-color 300ms ease;
+  user-select: none;
 }
 
-.intro-letter-card:hover {
-  border-color: var(--wine);
-  transform: translateY(-2px);
+.envelope-body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48 / 1;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.65), transparent 60%),
+    linear-gradient(145deg, #f3ece0 0%, #e6dccb 55%, #dcd0bc 100%);
+  border: 1px solid rgba(23, 23, 20, 0.22);
+  box-shadow:
+    0 28px 65px rgba(23, 23, 20, 0.16),
+    inset 0 0 36px rgba(116, 63, 70, 0.06);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.intro-letter-header {
+/* Costura sutil nas bordas do envelope */
+.envelope-stitch {
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(116, 63, 70, 0.35);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Dobras internas do envelope */
+.envelope-pocket-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(222, 210, 190, 0.7), rgba(238, 230, 216, 0.3));
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  border-right: 1px solid rgba(23, 23, 20, 0.08);
+  z-index: 1;
+}
+
+.envelope-pocket-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, rgba(218, 206, 186, 0.75), rgba(238, 230, 216, 0.3));
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  z-index: 1;
+}
+
+.envelope-pocket-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #e2d6c3 0%, #ede4d5 100%);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  box-shadow: 0 -4px 14px rgba(23, 23, 20, 0.08);
+  z-index: 2;
+}
+
+/* Aba superior fechada */
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ebe2d3 0%, #dfd2bd 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  filter: drop-shadow(0 6px 10px rgba(23, 23, 20, 0.14));
+  z-index: 3;
+  transition: transform 400ms ease;
+}
+
+.envelope-wrapper:hover .envelope-flap {
+  transform: translateY(-3px);
+}
+
+.envelope-stamp {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.envelope-stamp span {
+  color: #716d67;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.envelope-stamp strong {
+  color: #171714;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* Selo de cera vinho */
+.wax-seal {
+  position: relative;
+  z-index: 6;
+  width: 68px;
+  height: 68px;
+  border-radius: 52% 48% 54% 46% / 48% 53% 47% 52%;
+  background: radial-gradient(circle at 32% 30%, #964f58 0%, #743f46 58%, #4d262b 100%);
+  box-shadow:
+    0 8px 18px rgba(45, 20, 24, 0.38),
+    inset 0 2px 5px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 6px rgba(25, 10, 12, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+}
+
+.envelope-wrapper:hover .wax-seal {
+  transform: scale(1.08);
+  box-shadow:
+    0 12px 24px rgba(45, 20, 24, 0.44),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+}
+
+.wax-seal-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 229, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wax-seal-monogram {
+  color: #f4efe5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.envelope-hint {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  z-index: 5;
+  color: var(--wine);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ETAPA 2: FOLHA DA CARTA ABERTA */
+
+.letter-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 4.5vw, 52px);
+  background: linear-gradient(180deg, #fcfaf6 0%, #f5efe4 100%) !important;
+  border: 1px solid rgba(23, 23, 20, 0.18);
+  box-shadow: 0 28px 70px rgba(23, 23, 20, 0.14);
+}
+
+.letter-sheet-stitch {
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(116, 63, 70, 0.22);
+  pointer-events: none;
+}
+
+.letter-sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 22px;
+  padding-bottom: 18px;
   border-bottom: 1px solid rgba(23, 23, 20, 0.12);
+  shrink: 0;
 }
 
-.intro-letter-logo {
+.letter-sheet-logo {
   width: auto;
-  max-width: 115px;
+  max-width: 110px;
   height: auto;
   object-fit: contain;
 }
 
-.intro-letter-date {
+.letter-sheet-meta {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 8px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.intro-letter-tag {
+.letter-sheet-heading {
+  margin-top: 22px;
+  shrink: 0;
+}
+
+.letter-sheet-kicker {
   display: block;
-  margin-top: 28px;
   color: var(--wine);
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.intro-letter-title {
-  margin: 14px 0 0;
+.letter-sheet-heading h1 {
+  margin: 8px 0 0;
   color: #000000;
-  font-size: clamp(24px, 3.6vw, 36px);
+  font-size: clamp(28px, 4vw, 44px);
   font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1.08;
+  letter-spacing: -0.06em;
+  line-height: 1;
 }
 
-.intro-letter-body {
-  margin-top: 24px;
+.letter-sheet-scroll {
+  margin-top: 22px;
+  padding-right: 12px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wine) transparent;
 }
 
-.intro-letter-body p {
+.letter-sheet-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+
+.letter-sheet-scroll::-webkit-scrollbar-thumb {
+  background: var(--wine);
+  border-radius: 9999px;
+}
+
+.letter-sheet-scroll p {
   margin: 0;
-  color: #000000;
+  color: #171714;
   font-size: 11px;
   line-height: 1.9;
+  text-align: left;
 }
 
-.intro-letter-footer {
-  margin-top: 34px;
-  padding-top: 20px;
+.letter-sheet-footer {
+  margin-top: 24px;
+  padding-top: 18px;
   border-top: 1px solid rgba(23, 23, 20, 0.12);
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
+  shrink: 0;
 }
 
-.intro-letter-signature {
+.letter-sheet-signature {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
-.intro-letter-signature strong {
+.letter-sheet-signature strong {
   color: #000000;
   font-size: 11px;
   font-weight: 700;
 }
 
-.intro-letter-signature span {
+.letter-sheet-signature span {
   color: var(--muted);
   font-size: 9px;
   font-style: italic;
 }
 
-.intro-letter-enter {
+.letter-sheet-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 9px 15px;
   background-color: #000000 !important;
   color: #ffffff !important;
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 200ms ease;
 }
 
-.intro-letter-card:hover .intro-letter-enter {
+.letter-sheet-cta:hover {
   background-color: var(--wine) !important;
+}
+
+@media (max-width: 600px) {
+  .wax-seal {
+    width: 56px;
+    height: 56px;
+  }
+
+  .wax-seal-ring {
+    width: 40px;
+    height: 40px;
+  }
+
+  .envelope-stamp {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .envelope-hint {
+    bottom: 14px;
+    right: 14px;
+    font-size: 7px;
+  }
+
+  .letter-sheet-scroll p {
+    font-size: 10px;
+    line-height: 1.85;
+  }
 }
 /* SIDEBAR */
 
